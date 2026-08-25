@@ -22,6 +22,20 @@ This repository is the starting point for implementing:
 
 ## Target agent architecture (MVP)
 
+Use Microsoft Agent Framework for the runtime agent architecture. During
+implementation, the engineering team selects and documents the orchestration
+pattern that best fits each workflow:
+
+- **Sequential** for ordered dependent stages;
+- **Concurrent** for independent parallel analyses;
+- **Handoff** for contextual transfer between specialists;
+- **Group Chat** for collaborative iterative refinement;
+- **Magentic** for dynamically planned, complex open-ended work.
+
+Patterns may be composed when justified. No orchestration pattern is selected
+as a repository-wide default. Deterministic policy gates retain control of
+authorization, risk, and order execution regardless of the chosen pattern.
+
 Recommended multi-agent layout:
 
 1. **Orchestrator agent**: coordinates agent workflow and produces final trade intents.
@@ -31,6 +45,21 @@ Recommended multi-agent layout:
 5. **Risk agent**: validates limits (position sizing, exposure, drawdown) and blocks non-compliant intents.
 6. **Ordering agent**: converts approved intents into broker orders and manages lifecycle events (submit/cancel/replace).
 7. **Audit/logging agent**: stores full decision traces and execution records.
+
+Unstructured financial pages, filings, news, and research documents are
+interpreted by appropriate specialist agents rather than hard-coded keyword,
+selector, or phrase rules. Deterministic code remains responsible for stable
+formats, calculations, schemas, allowlists, risk limits, authorization, and
+side-effect validation.
+
+Each runtime application agent must have a packaged, source-adjacent
+`AGENT.md` describing its prompt, contract, tools, permissions, collaboration,
+termination, and audit behavior, plus one or more source-adjacent `SKILL.md`
+files for reusable domain methods. For a `src` layout, use a convention such as
+`src/<package>/agents/<agent-name>/AGENT.md` and
+`src/<package>/agents/<agent-name>/skills/<skill-name>/SKILL.md`.
+Runtime definitions must not be placed in `.github/`; that directory contains
+only repository engineering agents, skills, and automation.
 
 ## Access rights model (Read/Write with default-deny)
 
@@ -111,4 +140,7 @@ not require another Agentic Workflow.
 Technology expertise is supplied through composable skills in
 `.github/skills/`. Shared skills cover Python architecture, engineering,
 testing, application security, supply-chain security, platform engineering, and
-cross-platform Windows/Linux behavior.
+cross-platform Windows/Linux behavior. The `agentic-ai-engineering` skill makes
+Microsoft Agent Framework, autonomous specialist agents, source-adjacent
+runtime definitions, and safe multi-agent orchestration mandatory for Agentic
+AI implementation work.

@@ -20,6 +20,7 @@ skills:
 
 - `python-testing`
 - `cross-platform-python`
+- `agentic-ai-engineering`
 
 Own independent evidence that the software satisfies its specified behavior:
 
@@ -30,6 +31,13 @@ Own independent evidence that the software satisfies its specified behavior:
   regression tests at the lowest effective level;
 - cover normal behavior, boundaries, failures, cancellation, recovery,
   concurrency, and platform differences;
+- for Agentic AI systems, test routing, handoffs, tool permissions, structured
+  outputs, uncertainty, malformed model responses, loop termination,
+  interruption, resumption, and idempotent side effects;
+- evaluate semantic specialists with representative documents and paraphrases
+  so tests detect brittle hard-coded text behavior;
+- verify every runtime agent has packaged source-adjacent `AGENT.md` and
+  `SKILL.md` definitions matching its implemented tools and permissions;
 - reproduce defects before fixing their regression coverage;
 - identify flaky, order-dependent, environment-dependent, and time-dependent
   tests;

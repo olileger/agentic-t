@@ -19,17 +19,16 @@ description: Use when evaluating technical feasibility, architecture impact, non
 
 ## Agentic Python architecture
 
-- When the proposed solution requires agents or multi-agent orchestration in
-  Python, use Microsoft Agent Framework as the required implementation framework.
-- Prefer its `Workflow` model for explicit multi-agent execution, coordination,
-  long-running state, checkpoints, and human-in-the-loop control.
-- Use the official `agent-framework` Python package and verify current APIs
-  against Microsoft Learn before producing an implementation design.
-- Do not introduce AutoGen, Semantic Kernel, LangGraph, CrewAI, or another
-  agent framework as a parallel orchestration layer.
-- A different framework may be proposed only when a concrete incompatibility
-  with Microsoft Agent Framework is documented, alternatives are evaluated, and
-  a human Tech Lead approves the exception.
+- Always apply `agentic-ai-engineering` when the request includes agents,
+  semantic text interpretation, autonomous tool use, or multi-agent
+  orchestration.
+- Require a Microsoft Agent Framework workflow design, runtime agent inventory,
+  tool and permission boundaries, typed message contracts, safety gates,
+  termination rules, and source-adjacent `AGENT.md` and `SKILL.md` artifacts.
+- Prefer specialist LLM agents over hard-coded semantic parsing for evolving
+  pages, documents, news, filings, and other unstructured content.
+- Keep financial authorization, allowlists, calculations, risk controls, and
+  execution approval deterministic and auditable.
 
 ## Quality rules
 

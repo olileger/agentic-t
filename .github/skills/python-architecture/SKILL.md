@@ -33,9 +33,14 @@ description: Use when defining or reviewing Python system boundaries, contracts,
   workflows as explicit consistency and failure boundaries.
 - Use typed data models for external and inter-component contracts.
 - Avoid shared mutable global state and import cycles.
-- For agentic workflows, use Microsoft Agent Framework and prefer `Workflow`
-  when ordering, checkpoints, durable state, multiple participants, or human
-  approval must be explicit.
+- For Agentic AI systems, always apply `agentic-ai-engineering`.
+- Evaluate Microsoft Agent Framework Sequential, Concurrent, Handoff, Group
+  Chat, and Magentic orchestration patterns during implementation. Select and
+  document the pattern from the required collaboration, control, reliability,
+  cost, latency, and auditability characteristics; do not impose a
+  repository-wide default.
+- Keep runtime agent prompts and skills as packaged source artifacts beside the
+  Python implementation, not in `.github/`.
 
 ## Quality rules
 

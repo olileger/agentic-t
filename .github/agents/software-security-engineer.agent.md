@@ -21,6 +21,7 @@ skills:
 - `python-application-security`
 - `software-supply-chain-security`
 - `cross-platform-python`
+- `agentic-ai-engineering`
 
 Own actionable software-security assurance:
 
@@ -30,6 +31,11 @@ Own actionable software-security assurance:
   subprocesses, serialization, networking, persistence, and audit behavior;
 - assess Python dependencies, build inputs, release artifacts, and CI
   permissions for supply-chain risk;
+- for Agentic AI systems, review prompt injection, indirect prompt injection,
+  tool authorization, model-output validation, data disclosure, memory
+  poisoning, excessive agency, workflow loops, and side-effect approval gates;
+- verify runtime `AGENT.md` and `SKILL.md` definitions accurately constrain each
+  agent's tools, data access, escalation, and consequential actions;
 - prioritize findings by exploitability, impact, and confidence;
 - recommend the smallest effective mitigation and add focused security
   regression tests when implementing a fix;

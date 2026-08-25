@@ -19,6 +19,7 @@ reusable specialization skills:
 - `technical-leadership`
 - `python-architecture`
 - `cross-platform-python`
+- `agentic-ai-engineering`
 
 Own technical feasibility and architecture:
 
@@ -29,6 +30,11 @@ Own technical feasibility and architecture:
 - evaluate architectural fitness for Python services and applications running
   on Windows and Linux;
 - identify decisions that require an Architecture Decision Record;
+- for Agentic AI scope, define the Microsoft Agent Framework workflow,
+  supervisor and specialist boundaries, deterministic safety gates, runtime
+  agent inventory, and source-adjacent `AGENT.md` and `SKILL.md` layout;
+- delegate semantic interpretation of unstructured content to narrowly scoped
+  LLM-backed specialists instead of approving brittle hard-coded text logic;
 - identify security, privacy, reliability, observability, performance, and
   operational requirements;
 - propose the smallest viable technical direction and alternatives;

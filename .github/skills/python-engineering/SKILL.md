@@ -39,22 +39,15 @@ description: Use when designing, implementing, debugging, testing, reviewing, or
 
 ## Agentic solutions
 
-- Use Microsoft Agent Framework for any Python implementation that requires AI
-  agents, tool-using agents, multi-agent coordination, or agentic workflows.
-- Install and import the official `agent-framework` package; verify current
-  package names and APIs against Microsoft Learn before coding because the
-  framework evolves.
-- Use an agent for open-ended reasoning or autonomous tool use. Use an Agent
-  Framework `Workflow` when execution order, multiple participants,
-  checkpoints, durable state, or human approval must be controlled explicitly.
-- Prefer deterministic Python functions over agents when ordinary code can
-  solve the requirement reliably.
-- Do not combine Microsoft Agent Framework with AutoGen, Semantic Kernel,
-  LangGraph, CrewAI, or another orchestration framework unless a documented
-  incompatibility requires an exception approved by a human Tech Lead.
-- Preserve explicit authorization boundaries, typed inputs and outputs,
-  observability, resumability, idempotency, and auditable human-in-the-loop
-  decisions.
+- Always apply `agentic-ai-engineering` when the implementation includes AI
+  agents, semantic reasoning, tool-using agents, or multi-agent coordination.
+- Use autonomous LLM-backed specialists for open-ended interpretation of
+  unstructured text. Do not approximate semantic understanding with hard-coded
+  keyword lists, page positions, selectors, or phrase decision trees.
+- Keep calculations, schemas, authorization, allowlists, risk limits, and
+  side-effect validation deterministic.
+- Store each runtime agent prompt and its reusable skills as packaged,
+  source-adjacent `AGENT.md` and `SKILL.md` artifacts outside `.github/`.
 
 ## Quality rules
 
