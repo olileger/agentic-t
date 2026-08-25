@@ -144,3 +144,29 @@ cross-platform Windows/Linux behavior. The `agentic-ai-engineering` skill makes
 Microsoft Agent Framework, autonomous specialist agents, source-adjacent
 runtime definitions, and safe multi-agent orchestration mandatory for Agentic
 AI implementation work.
+
+## `agentict` watchlist monitoring CLI (research MVP)
+
+This repository now includes a Python CLI prototype for one-time watchlist
+monitoring:
+
+```bash
+agentict monitor --file watchlist.md
+```
+
+The watchlist must use repeated sections in this structure:
+
+```md
+# Stock exchange
+NASDAQ
+# Tickers
+- AAPL
+- NVDA
+```
+
+Behavior highlights:
+
+- one-time, on-demand execution only (no scheduler),
+- in-section ticker deduplication,
+- cross-exchange duplicate tickers reported as `no data available`,
+- mandatory disclaimer appended to each report.
