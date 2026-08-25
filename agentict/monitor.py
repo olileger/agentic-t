@@ -2,9 +2,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date
+import logging
 from typing import Protocol
 from urllib import parse, request
 from xml.etree import ElementTree
+
+logger = logging.getLogger(__name__)
 
 
 DISCLAIMER = (
@@ -100,7 +103,8 @@ class FinancialAnalystAgent:
         ticker: str,
         exchange: str,
     ) -> tuple[str, str]:
-        total = sum(len(items) for items in categorized_signals.values())
+        unique_signals = _deduplicate_signals(categorized_signals)
+        total = len(unique_signals)
         if total < 2:
             return (
                 VERDICT_NO_DATA,
@@ -109,15 +113,16 @@ class FinancialAnalystAgent:
 
         positive = 0
         negative = 0
-        for items in categorized_signals.values():
-            for signal in items:
-                text = signal.text.lower()
-                if any(keyword in text for keyword in POSITIVE_KEYWORDS):
-                    positive += 1
-                if any(keyword in text for keyword in NEGATIVE_KEYWORDS):
-                    negative += 1
+        for signal in unique_signals:
+            text = signal.text.lower()
+            has_positive = any(keyword in text for keyword in POSITIVE_KEYWORDS)
+            has_negative = any(keyword in text for keyword in NEGATIVE_KEYWORDS)
+            if has_positive and not has_negative:
+                positive += 1
+            elif has_negative and not has_positive:
+                negative += 1
 
-        if positive > 0 and negative > 0 and abs(positive - negative) <= 1:
+        if positive > 0 and negative > 0 and positive == negative:
             return (
                 VERDICT_NO_DATA,
                 f"materially conflicting same-day signals for {ticker} on {exchange}",
@@ -242,8 +247,9 @@ def monitor_watchlist(
             try:
                 for signal_text in source.collect(entry.ticker, entry.exchange, run_date):
                     collected.append(CollectedSignal(source=source.name, text=signal_text))
-            except Exception:
+            except Exception as exc:
                 source_failures += 1
+                logger.debug("Signal source failed: %s (%s)", source.name, exc, exc_info=True)
 
         if source_failures == len(sources):
             rows.append(
@@ -257,7 +263,7 @@ def monitor_watchlist(
             )
             continue
 
-        categorized = _categorize_signals(collected)
+        categorized: dict[str, list[CollectedSignal]] = _categorize_signals(collected)
         verdict, reason = analyst.decide(categorized, entry.ticker, entry.exchange)
         rows.append(
             TickerReportRow(
@@ -282,6 +288,19 @@ def _categorize_signals(collected: list[CollectedSignal]) -> dict[str, list[Coll
     return categorized
 
 
+def _deduplicate_signals(categorized_signals: dict[str, list[CollectedSignal]]) -> list[CollectedSignal]:
+    ordered_unique: list[CollectedSignal] = []
+    seen: set[str] = set()
+    for items in categorized_signals.values():
+        for signal in items:
+            key = " ".join(signal.text.lower().split())
+            if key in seen:
+                continue
+            seen.add(key)
+            ordered_unique.append(signal)
+    return ordered_unique
+
+
 def render_report(rows: list[TickerReportRow]) -> str:
     header = (
         "| Stock exchange | Ticker | Political | Economic | Social | Technological | Legal | "
@@ -303,4 +322,3 @@ def render_report(rows: list[TickerReportRow]) -> str:
     if not body_lines:
         body_lines.append("| - | - | 0 | 0 | 0 | 0 | 0 | 0 | no tickers found | no data available |")
     return "\n".join([header, *body_lines, "", DISCLAIMER])
-

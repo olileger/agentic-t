@@ -16,14 +16,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Run one-time PESTLE signal monitoring for a markdown watchlist",
     )
     monitor_parser.add_argument("--file", required=True, help="Path to markdown watchlist file")
+    monitor_parser.set_defaults(handler=_run_monitor)
     return parser
 
 
-def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
-    if args.command != "monitor":
-        return 2
-
+def _run_monitor(args: argparse.Namespace) -> int:
     watchlist_path = Path(args.file)
     try:
         markdown = watchlist_path.read_text(encoding="utf-8")
@@ -38,6 +35,10 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
 
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    return args.handler(args)
+
+
 if __name__ == "__main__":
     raise SystemExit(main())
-
